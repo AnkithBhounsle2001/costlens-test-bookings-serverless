@@ -63,7 +63,12 @@ resource "aws_api_gateway_deployment" "v1" {
   rest_api_id = aws_api_gateway_rest_api.bookings.id
 
   triggers = {
-    routes = sha1(jsonencode([aws_api_gateway_method.route, aws_api_gateway_integration.route]))
+    # Only values set in this file: AWS fills in others later, and they would look like a change.
+    routes = sha1(jsonencode([
+      local.routes,
+      [for m in aws_api_gateway_method.route : m.authorization],
+      [for i in aws_api_gateway_integration.route : [i.type, i.integration_http_method, i.uri]],
+    ]))
   }
 
   lifecycle {
