@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill in. That file is ignored by git.
+bucket       = "bookings-api-tfstate-<12-digit account ID>"
+key          = "bookings-api/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true

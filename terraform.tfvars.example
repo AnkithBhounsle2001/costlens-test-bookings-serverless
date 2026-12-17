@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars and fill in. That file is ignored by git.
+account_id   = "<12-digit account ID>"
+budget_email = "<your work email>"
