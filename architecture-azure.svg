@@ -9,7 +9,7 @@
   <text x="40" y="96" font-size="23" fill="#4b5563">API Management, Azure Functions and Cosmos DB in one Azure subscription</text>
 
   <rect x="40" y="126" width="1750" height="770" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-  <text x="64" y="164" font-size="22" font-weight="600" fill="#334155">Azure subscription, resource group rg-bookings-api-prod-cin, region Central India</text>
+  <text x="64" y="164" font-size="22" font-weight="600" fill="#334155">Azure subscription, resource group finops-costlens-bookings-api, region Central India</text>
 
   <!-- arrows: supporting -->
   <g fill="none" stroke="#5b6675" stroke-width="2.5" stroke-dasharray="8 6">

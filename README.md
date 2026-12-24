@@ -51,12 +51,13 @@ You need Terraform 1.10 or later and the Azure CLI. Run these in PowerShell from
    az account set --subscription "<subscription ID>"
    ```
 
-2. Create a storage account for the Terraform state. This is needed once.
+2. Create a storage account for the Terraform state. This is needed once and is shared by every architecture;
+   each one keeps its own state file (`key` in `backend.hcl`).
 
    ```powershell
    $tags = "env=prod", "owner=ankith", "product=bookings-api", "cost-center=cc-101", "backup=false", "managed-by=manual", "auto-stop=false", "expiration-date=never"
-   az group create --name rg-bookings-api-tfstate --location centralindia --tags $tags
-   az storage account create --name <state storage account name> --resource-group rg-bookings-api-tfstate --location centralindia --sku Standard_LRS --min-tls-version TLS1_2 --allow-blob-public-access false --tags $tags
+   az group create --name finops-costlens-tfstate --location centralindia --tags $tags
+   az storage account create --name <state storage account name> --resource-group finops-costlens-tfstate --location centralindia --sku Standard_LRS --min-tls-version TLS1_2 --allow-blob-public-access false --tags $tags
    az storage container create --name tfstate --account-name <state storage account name> --auth-mode key
    ```
 

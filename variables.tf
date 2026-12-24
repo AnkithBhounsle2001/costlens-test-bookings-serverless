@@ -21,9 +21,9 @@ variable "create_resource_group" {
 }
 
 variable "resource_group_name" {
-  description = "Resource group that holds everything."
+  description = "Resource group for this architecture. Each architecture gets its own finops-costlens-<architecture> group."
   type        = string
-  default     = "rg-bookings-api-prod-cin"
+  default     = "finops-costlens-bookings-api"
 }
 
 variable "budget_email" {
